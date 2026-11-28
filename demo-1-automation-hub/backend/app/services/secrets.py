@@ -62,7 +62,7 @@ PROVIDERS: tuple[Provider, ...] = (
         (Field("meta_access_token", "System user access token", placeholder="EAAB..."),),
         "meta_live",
     ),
-    Provider("anthropic", "Claude AI", "Writes client briefs, weekly summaries and website copy.", (Field("anthropic_api_key", "API key", placeholder="sk-ant-..."),), "llm_live"),
+    Provider("anthropic", "Anthropic AI", "Writes client briefs, weekly summaries and website copy.", (Field("anthropic_api_key", "API key", placeholder="sk-ant-..."),), "llm_live"),
     Provider(
         "airtable",
         "Airtable",

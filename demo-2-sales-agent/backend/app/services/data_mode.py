@@ -62,7 +62,7 @@ def last_sync(ctx: Context) -> dict[str, Any] | None:
 
 NEEDS_TEXT = {
     "product": "your product notes (Settings, Your company notes)",
-    "anthropic": "a Claude API key: the offline planner only knows the Acme demo",
+    "anthropic": "an Anthropic API key: the offline planner only knows the Acme demo",
     "tavily": "a Tavily key: the cached research was gathered for Acme's ideal customer",
 }
 

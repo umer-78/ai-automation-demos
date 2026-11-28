@@ -26,7 +26,7 @@ emails from scratch. The CRM knows which deals are stalling, but nobody reads it
 
 ## What you need
 
-A Claude API key, a Tavily search key, your product and deal notes, and either a HubSpot private
+An Anthropic API key, a Tavily search key, your product and deal notes, and either a HubSpot private
 app token (read-only) or a CRM export. Keys are pasted on the Settings page and stored
 encrypted. Your pipeline stays behind an access code.
 

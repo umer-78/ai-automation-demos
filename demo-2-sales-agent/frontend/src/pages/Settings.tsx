@@ -14,7 +14,7 @@ type ImportResult = { rows: number; inserted: number; updated: number; skipped: 
 type SyncResult = { accounts: number; inserted: number; updated: number; skipped: Record<string, number>; flags: Record<string, number> };
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
-const NEEDS: Record<string, string> = { product: "your product notes", anthropic: "a Claude API key", tavily: "a Tavily key" };
+const NEEDS: Record<string, string> = { product: "your product notes", anthropic: "an Anthropic API key", tavily: "a Tavily key" };
 const field = "w-full rounded-[11px] border border-black/[0.1] bg-white px-3 py-2.5 text-[15px] outline-none transition focus:border-black/40 focus:ring-4 focus:ring-black/[0.05]";
 
 export default function Settings() {

@@ -27,7 +27,7 @@ client notices it.
 ## What you need
 
 A Google account that can see your clients' ad and analytics accounts, a Meta Business system
-user, Airtable, Slack and, optionally, Make.com and a Claude API key. Every key is pasted on the
+user, Airtable, Slack and, optionally, Make.com and an Anthropic API key. Every key is pasted on the
 Settings page and stored encrypted. Your client data stays behind an access code.
 
 ## How it is delivered

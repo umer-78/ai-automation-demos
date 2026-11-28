@@ -217,7 +217,7 @@ export default function Sites() {
           <Card className="!p-0 overflow-hidden">
             <iframe key={previewSrc} title="Website draft preview" src={`${previewSrc}${anchor}`} sandbox="" className="h-[64vh] w-full bg-white" />
             <div className="flex flex-wrap items-center gap-2 border-t border-black/[0.07] px-5 py-3 text-[12.5px] text-[#5B616B]">
-              <Pill>{current.generated_by === "ai" ? "Written by Claude" : "Offline template"}</Pill>
+              <Pill>{current.generated_by === "ai" ? "Written by AI" : "Offline template"}</Pill>
               <span className="truncate">Stored at {current.html_url}</span>
             </div>
           </Card>

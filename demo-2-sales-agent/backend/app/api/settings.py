@@ -97,7 +97,7 @@ def test_keys(provider: str, ctx: Context = Depends(get_ctx)) -> dict[str, Any]:
             if not s.anthropic_api_key:
                 return {"ok": False, "message": "No key saved."}
             r = httpx.get("https://api.anthropic.com/v1/models", headers={"x-api-key": s.anthropic_api_key, "anthropic-version": "2023-06-01"}, timeout=10)
-            return {"ok": r.status_code == 200, "message": "Claude answered." if r.status_code == 200 else f"Claude refused the key (HTTP {r.status_code})."}
+            return {"ok": r.status_code == 200, "message": "The AI model answered." if r.status_code == 200 else f"Anthropic refused the key (HTTP {r.status_code})."}
         if provider == "tavily":
             if not s.tavily_api_key:
                 return {"ok": False, "message": "No key saved."}

@@ -51,7 +51,7 @@
     {
       "path": "/settings",
       "title": "Settings and API keys | Northwind Automation Hub",
-      "description": "Connect Claude, Airtable, Slack, email, Make and Supabase with your own keys. Keys are encrypted at rest and switch the hub from demo data to your accounts."
+      "description": "Connect an AI model, Airtable, Slack, email, Make and Supabase with your own keys. Keys are encrypted at rest and switch the hub from demo data to your accounts."
     }
   ]
 }

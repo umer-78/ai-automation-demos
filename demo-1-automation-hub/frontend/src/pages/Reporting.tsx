@@ -178,7 +178,7 @@ function SummaryPanel() {
           ))}
         </div>
       )}
-      {by && <p className="mt-5 text-[12.5px] text-slate">{by === "ai" ? "Written by the AI model from the live numbers." : "Offline template. Add a Claude key in Settings for AI-written summaries."}</p>}
+      {by && <p className="mt-5 text-[12.5px] text-slate">{by === "ai" ? "Written by the AI model from the live numbers." : "Offline template. Add an Anthropic key in Settings for AI-written summaries."}</p>}
     </Card>
   );
 }

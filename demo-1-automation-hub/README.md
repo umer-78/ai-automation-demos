@@ -15,7 +15,7 @@ A one-page summary for clients is in [docs/one-pager.md](docs/one-pager.md).
 | Workflow | Trigger | What happens |
 | --- | --- | --- |
 | Onboarding | A new row in Airtable, or **Add a client** in the hub | Make.com (or the built-in orchestrator when Make is not connected) routes the client by service: SEO, Paid Ads, Web Design. Each service gets its checklist and a Slack welcome. |
-| AI brief | Part of onboarding | Claude writes a one-page brief from the client's website and services. It is saved to Airtable and emailed to the account manager as a draft. |
+| AI brief | Part of onboarding | The AI model writes a one-page brief from the client's website and services. It is saved to Airtable and emailed to the account manager as a draft. |
 | Website draft | Web Design clients | A first-draft site, sanitised and stored in Supabase Storage. Any single section can be rewritten without touching the rest. |
 | Daily reporting | Every morning (GitHub Actions) or **Sync now** | Pulls spend, clicks and conversions per client and channel, re-reads recent days (platforms restate conversions) and upserts, so running it twice never duplicates a row. |
 | Cost alerts | After each sync | A campaign is flagged when its cost per conversion rises more than 25% week on week **and** a Poisson test says the drop in conversions is real (p < 0.05). Small-number noise is ignored. |
@@ -63,7 +63,7 @@ flowchart LR
     airtable -- "webhook" --> hub
     hub -- "client.created" --> make[Make.com scenario]
     make -- "router by service" --> hub
-    hub --> claude["Anthropic API: briefs, site drafts, summaries"]
+    hub --> llm["AI model API: briefs, site drafts, summaries"]
     hub --> db[("Postgres: clients, tasks, campaign_metrics, automation_log, app_secrets")]
     cron([GitHub Actions, daily]) -- "X-Automation-Key" --> hub
     hub -- "live sync" --> ads["Google Ads, Meta Ads, Search Console, GA4"]

@@ -49,7 +49,7 @@ PROVIDERS: tuple[Provider, ...] = (
         ),
         "company_set",
     ),
-    Provider("anthropic", "Claude AI", "Writes the ideal customer profile, scores leads and drafts every email.", (Field("anthropic_api_key", "API key", placeholder="sk-ant-..."),), "llm_live"),
+    Provider("anthropic", "Anthropic AI", "Writes the ideal customer profile, scores leads and drafts every email.", (Field("anthropic_api_key", "API key", placeholder="sk-ant-..."),), "llm_live"),
     Provider("tavily", "Tavily web search", "Live research: finds real companies with buying signals today, each with its source.", (Field("tavily_api_key", "API key", placeholder="tvly-..."),), "research_live"),
     Provider(
         "hubspot",

@@ -161,7 +161,7 @@ function AnchorProjector() {
 const chip = "absolute left-0 top-0 whitespace-nowrap rounded-full border border-black/[0.06] bg-white/92 px-2.5 py-[5px] text-[12px] leading-none text-black shadow-[0_2px_8px_-2px_rgba(0,0,0,0.12)] backdrop-blur transition-opacity duration-300";
 const card = "absolute left-0 top-0 w-[260px] rounded-xl border border-black/[0.06] bg-white/95 px-3.5 py-2.5 text-[12.5px] leading-snug text-black shadow-[0_12px_30px_-12px_rgba(0,0,0,0.3)] backdrop-blur transition-opacity duration-200";
 const TRAY_LABEL: Record<TrayKey, string> = { pending: "Waiting for you", approved: "Ready to send", rejected: "Rejected", sent: "Sent" };
-const SOCKET_NAME: Record<(typeof SOCKETS)[number], string> = { company: "Your company", ai: "Claude AI", research: "Web research", crm: "HubSpot", slack: "Slack", database: "Database" };
+const SOCKET_NAME: Record<(typeof SOCKETS)[number], string> = { company: "Your company", ai: "AI model", research: "Web research", crm: "HubSpot", slack: "Slack", database: "Database" };
 
 function Labels({ overview, accounts, notes, states, live, counts }: {
   overview: Overview | null;

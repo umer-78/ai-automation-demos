@@ -342,7 +342,7 @@ function Labels({
 export const SOCKET_NAMES: Record<(typeof SOCKETS)[number], string> = {
   google: "Google",
   meta: "Meta Ads",
-  ai: "Claude AI",
+  ai: "AI model",
   airtable: "Airtable",
   slack: "Slack",
   email: "Email",

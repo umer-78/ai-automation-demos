@@ -47,7 +47,7 @@ The app starts on a **sample CRM** (50 fictional accounts) and switches to yours
   its stage from the deal's history. It syncs every hour and never writes to HubSpot.
 * **Your company notes**: in real mode the agent reads your product, competitor and deal notes
   from Settings instead of Acme's. A run is refused, with a list of what is missing, until the
-  product notes, a Claude API key and a Tavily key are in, so it never researches for the wrong
+  product notes, an Anthropic API key and a Tavily key are in, so it never researches for the wrong
   company.
 
 Once your CRM is loaded the whole app locks behind an access code (`OWNER_TOKEN`, plus an optional
@@ -120,7 +120,7 @@ by default; set `VITE_DEV_API=http://localhost:8000` to point it elsewhere).
    The tables are created on first start (`supabase/schema.sql` has the same schema for Supabase).
 3. Set `ENVIRONMENT=production`, `PUBLIC_BASE_URL` (the service URL), and long random values for
    `OWNER_TOKEN`, `APP_SECRET`, `AUTOMATION_API_KEY` and `ADMIN_TOKEN`.
-4. Generate a domain, open **Settings**, enter the owner code and paste the Claude, Tavily,
+4. Generate a domain, open **Settings**, enter the owner code and paste the Anthropic, Tavily,
    HubSpot and Slack keys you want. Each one has a **Test connection** button.
 5. Optional: add repository secrets `ACME_URL` and `ACME_AUTOMATION_KEY`;
    `.github/workflows/acme-weekly.yml` runs the agent every Monday and posts the report to Slack.
