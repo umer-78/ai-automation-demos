@@ -66,7 +66,7 @@ def _run(row: dict) -> dict:
 
 def create_app(settings: Settings | None = None, today_fn: Callable[[], date] = date.today) -> FastAPI:
     settings = settings or get_settings()
-    engine = make_engine(settings.database_url)
+    engine = make_engine(settings.database_url, settings.database_schema)
     ensure_seeded(engine, today_fn())
     agent.mark_stale_runs(engine)
     if settings.seed_first_run:

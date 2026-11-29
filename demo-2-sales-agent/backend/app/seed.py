@@ -51,4 +51,4 @@ def ensure_seeded(engine: Engine, today: date) -> None:
 
 
 if __name__ == "__main__":
-    print(reset(make_engine(get_settings().database_url), date.today()))
+    print(reset(make_engine(get_settings().database_url, get_settings().database_schema), date.today()))

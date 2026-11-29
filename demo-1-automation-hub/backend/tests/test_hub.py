@@ -242,3 +242,23 @@ def test_real_clients_never_get_simulated_numbers(client):
     assert client.post("/api/reporting/import", content=csv_text.encode()).status_code == 200
     rows = {r["client_id"]: r for r in client.get("/api/dashboard").json()["by_client"]}
     assert rows[cid]["simulated"] is False and rows[cid]["spend"] == 120.4 and rows["c1"]["simulated"] is True
+
+
+@pytest.mark.parametrize("quiet_days", [1, 9, 25, 70])
+def test_catch_up_after_a_quiet_spell_matches_a_fresh_load(tmp_path, quiet_days):
+    """Nobody opens the hub for a while: the next visit fills the whole gap, with no holes and no stale spike."""
+    later = TODAY + timedelta(days=quiet_days)
+    settings = make_settings(tmp_path)
+    assert TestClient(create_app(settings, today_fn=lambda: TODAY)).get("/api/dashboard").status_code == 200
+    caught_up = TestClient(create_app(settings, today_fn=lambda: later)).get("/api/dashboard").json()
+    (tmp_path / "fresh").mkdir()
+    fresh = TestClient(create_app(make_settings(tmp_path / "fresh"), today_fn=lambda: later)).get("/api/dashboard").json()
+    for key in ("kpis", "trend", "channels", "by_client", "matrix", "alerts"):
+        assert caught_up[key] == fresh[key], key
+    assert all(day["spend"] > 0 for day in caught_up["trend"])
+
+
+def test_catch_up_window():
+    assert reporting.catch_up_days(None, TODAY) == reporting.HISTORY_DAYS
+    assert reporting.catch_up_days(TODAY - timedelta(days=1), TODAY) == reporting.RESTATE_DAYS + 1
+    assert reporting.catch_up_days(TODAY - timedelta(days=400), TODAY) == reporting.MAX_CATCH_UP_DAYS

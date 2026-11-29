@@ -16,6 +16,8 @@ from .db import campaign_metrics, clients, log_event, rows
 
 ALERT_THRESHOLD_PCT = 25
 RESTATE_DAYS = 14  # ad platforms restate recent days, so the job re-reads the last two weeks
+HISTORY_DAYS = 60  # what a fresh sample load holds
+MAX_CATCH_UP_DAYS = 90  # after a long quiet spell, rebuild at most this much history
 
 
 @dataclass(frozen=True)
@@ -190,11 +192,19 @@ def reportable_client_ids(conn: Connection) -> list[str]:
     return [r[0] for r in conn.execute(select(clients.c.id).where(clients.c.status != "Archived").order_by(clients.c.id))]
 
 
-def run_daily_job(conn: Connection, today: date, source_rows: list[dict] | None = None, source: str = "mock ad API") -> dict:
-    """Read the last RESTATE_DAYS of performance and upsert it. Safe to run any number of times."""
+def catch_up_days(latest: date | None, today: date) -> int:
+    """How many days to re-read: the quiet spell since the last load plus the usual restatement window."""
+    if latest is None:
+        return HISTORY_DAYS
+    return max(RESTATE_DAYS, min((today - latest).days + RESTATE_DAYS, MAX_CATCH_UP_DAYS))
+
+
+def run_daily_job(conn: Connection, today: date, source_rows: list[dict] | None = None, source: str = "mock ad API",
+                  days: int = RESTATE_DAYS) -> dict:
+    """Read the last `days` (normally RESTATE_DAYS) of performance and upsert it. Safe to run any number of times."""
     ids = reportable_client_ids(conn)
     if source_rows is None:
-        source_rows = mockdata.window_rows(today, RESTATE_DAYS, [i for i in ids if i in mockdata.SEED_IDS])
+        source_rows = mockdata.window_rows(today, days, [i for i in ids if i in mockdata.SEED_IDS])
     known = set(ids)
     source_rows = [r for r in source_rows if r["client_id"] in known]
     n = upsert_metrics(conn, source_rows)

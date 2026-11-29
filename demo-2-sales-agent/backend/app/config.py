@@ -26,6 +26,8 @@ def normalise_db_url(url: str) -> str:
 class Settings:
     database_url: str = field(default_factory=lambda: normalise_db_url(
         _get("DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'agent.db'}")))
+    # Optional Postgres schema for this app's tables, so it can share one database with another app.
+    database_schema: str = field(default_factory=lambda: _get("DATABASE_SCHEMA"))
     anthropic_api_key: str = field(default_factory=lambda: _get("ANTHROPIC_API_KEY") or _get("CLAUDE_API_KEY"))
     claude_model: str = field(default_factory=lambda: _get("CLAUDE_MODEL", "claude-sonnet-5-5"))
     tavily_api_key: str = field(default_factory=lambda: _get("TAVILY_API_KEY"))
@@ -53,7 +55,9 @@ class Settings:
 
     @property
     def database_kind(self) -> str:
-        return "Supabase Postgres" if self.database_url.startswith("postgresql") else "SQLite (local)"
+        if not self.database_url.startswith("postgresql"):
+            return "SQLite (local)"
+        return "Supabase Postgres" if "supabase" in self.database_url else "Postgres"
 
 
 def get_settings() -> Settings:

@@ -39,7 +39,7 @@ def main() -> None:
     ap.add_argument("--csv", action="store_true", help="also write the sample CSV export")
     args = ap.parse_args()
     settings = get_settings()
-    engine = make_engine(settings.database_url)
+    engine = make_engine(settings.database_url, settings.database_schema)
     result = reset(engine)
     print(f"seeded {settings.database_kind}: {result}")
     if args.csv:

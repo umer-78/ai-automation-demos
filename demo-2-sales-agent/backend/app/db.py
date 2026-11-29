@@ -6,6 +6,7 @@ rep-editable ICP, a per-run event stream for the live view, and the shared activ
 from __future__ import annotations
 
 import json
+import re
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from typing import Any, Iterator
@@ -156,7 +157,7 @@ def now_utc() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def make_engine(url: str) -> Engine:
+def make_engine(url: str, schema: str = "") -> Engine:
     if url.startswith("sqlite"):
         engine = create_engine(url, connect_args={"check_same_thread": False})
 
@@ -166,7 +167,28 @@ def make_engine(url: str) -> Engine:
             dbapi_conn.execute("PRAGMA busy_timeout=5000")
         return engine
     # Supabase's pooler runs in transaction mode, which can't keep prepared statements.
-    return create_engine(url, pool_pre_ping=True, pool_size=5, max_overflow=5, connect_args={"prepare_threshold": None})
+    engine = create_engine(url, pool_pre_ping=True, pool_size=5, max_overflow=5,
+                           connect_args={"prepare_threshold": None})
+    if schema:
+        use_schema(engine, schema)
+    return engine
+
+
+SCHEMA_NAME = re.compile(r"[a-z_][a-z0-9_]{0,62}")
+
+
+def use_schema(engine: Engine, schema: str) -> None:
+    """Keep this app's tables in their own Postgres schema, so it can share a database with another app.
+
+    search_path is set per transaction (SET LOCAL), so it also holds behind a transaction-mode pooler."""
+    if not SCHEMA_NAME.fullmatch(schema):
+        raise ValueError(f"DATABASE_SCHEMA must be a lowercase SQL name such as app_3d, not {schema!r}")
+    with engine.begin() as conn:
+        conn.exec_driver_sql(f'CREATE SCHEMA IF NOT EXISTS "{schema}"')
+
+    @event.listens_for(engine, "begin")
+    def _search_path(conn: Connection) -> None:
+        conn.exec_driver_sql(f'SET LOCAL search_path TO "{schema}"')
 
 
 @contextmanager
