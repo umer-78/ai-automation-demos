@@ -21,9 +21,9 @@ Two working demos, each running end to end on fake or public data:
 
 ## Deploy
 
-**Render (free):** one Docker web service per demo, from this repository's `3d-build` branch.
+**Render (free):** one Docker web service per demo, from this repository.
 
-1. New, then Web Service, then pick the repository and the `3d-build` branch, with the runtime Docker.
+1. New, then Web Service, then pick the repository, with the runtime Docker.
 2. Set the Docker context to the demo's folder (`demo-1-automation-hub` or `demo-2-sales-agent`) and the Dockerfile path to that folder's `Dockerfile`. `render.yaml` describes the same two services as a Blueprint.
 3. Add any keys from the demo's `backend/.env.example`. Each one is optional: without it, that part runs offline and the page says so.
 4. Set `SITE_URL` to the service's address and redeploy, so canonical links, the sitemap and social cards point at it.
@@ -42,6 +42,6 @@ Two working demos, each running end to end on fake or public data:
 
 ## Checks
 
-`.github/workflows/ci.yml` runs both demos' backend tests and type-checks and builds both front ends on every push to `main` or `3d-build`.
+`.github/workflows/ci.yml` runs both demos' backend tests and type-checks and builds both front ends on every push.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the open-source pieces used.
