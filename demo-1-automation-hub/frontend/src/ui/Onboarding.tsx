@@ -8,7 +8,7 @@ import { cn } from "../lib/cn";
 import { Button, ErrorNote, Field, Input, Note, Panel, Part, Section, Segmented, Select, StatusBadge, useAction } from "./kit";
 
 const STEP_STATION: [RegExp, number][] = [
-  [/^Airtable/, 0], [/^Make/, 1], [/^Create task/, 2], [/^Post Slack/, 4], [/^Claude/, 2], [/^Save brief/, 3], [/^Email/, 2],
+  [/^Airtable/, 0], [/^Make/, 1], [/^Create task/, 2], [/^Post Slack/, 4], [/^AI client brief/, 2], [/^Save brief/, 3], [/^Email/, 2],
 ];
 
 /** The 3D stations to light, in order, for the steps that really ran. */
@@ -171,7 +171,7 @@ export function Onboarding() {
   return (
     <Section id="onboarding" scene={1}>
       <Panel id="onboarding" busy={act.busy !== null} title="Onboard a client"
-        intro="New clients start as a row in Airtable. Make hands the row to the hub, which creates the task list, posts a Slack welcome, asks Claude for a client brief and drafts an email to the account manager.">
+        intro="New clients start as a row in Airtable. Make hands the row to the hub, which creates the task list, posts a Slack welcome, asks the AI model for a client brief and drafts an email to the account manager.">
         <Segmented label="Client type" value={tab} onChange={(v) => { setTab(v); act.setError(null); }}
           options={[["new", "New client"], ["existing", "Existing client"]]} />
         {tab === "new" ? (

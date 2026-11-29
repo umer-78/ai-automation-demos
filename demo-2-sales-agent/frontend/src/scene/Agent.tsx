@@ -112,7 +112,7 @@ export function Agent() {
         <cylinderGeometry args={[0.05, 0.05, 0.9, 8]} />
         <meshStandardMaterial {...BRASS} />
       </mesh>
-      <Label title="The agent" sub={live ? "Claude with nine tools" : "Offline agent, same nine tools"} visible={labels} position={[0, 4.45, 0]} size={9} />
+      <Label title="The agent" sub={live ? "AI model with nine tools" : "Offline agent, same nine tools"} visible={labels} position={[0, 4.45, 0]} size={9} />
       {TOOLS.map((_, i) => <ToolToken key={i} i={i} labels={labels} />)}
     </group>
   );

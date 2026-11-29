@@ -1,7 +1,7 @@
-"""Claude integration plus a clearly labelled offline engine.
+"""The AI model (Anthropic API) plus a clearly labelled offline engine.
 
-With ANTHROPIC_API_KEY set, every brief, summary and site comes from Claude (structured output via a
-forced tool call, so the JSON is always valid). Without a key, or if Claude errors, the offline
+With ANTHROPIC_API_KEY set, every brief, summary and site comes from the AI model (structured output via a
+forced tool call, so the JSON is always valid). Without a key, or if the model errors, the offline
 engine runs instead and every result carries an `engine` label saying which one produced it.
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ class LLM:
 
     @property
     def label(self) -> str:
-        return f"live Claude ({self.settings.claude_model})" if self.live else OFFLINE
+        return f"live AI model ({self.settings.claude_model})" if self.live else OFFLINE
 
     def _anthropic(self):
         if self._client is None:
@@ -49,7 +49,7 @@ class LLM:
         for block in resp.content:
             if getattr(block, "type", "") == "tool_use" and block.name == tool:
                 return dict(block.input)
-        raise LLMError("Claude returned no structured output")
+        raise LLMError("The AI model returned no structured output")
 
     # ---------- Module A: client brief ----------
     def write_brief(self, client: dict, service: str, website_text: str | None) -> tuple[dict, str]:

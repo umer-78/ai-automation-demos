@@ -2,9 +2,9 @@
 
 Three automations for a fictional marketing agency, each running end to end:
 
-- **A. Client onboarding.** A new client (from the form, or a new Airtable row through Make.com) gets a task checklist, a Slack welcome, a Claude-written client brief saved back to the database and Airtable, and an email draft for the account manager.
-- **B. Campaign reporting.** A daily job pulls ad performance, upserts it without double counting, and feeds a dashboard with a 30-day trend, results by channel and client, and an alert when a client's cost per conversion rises more than 25% week on week. Claude writes a weekly summary. You can import real Google Ads or Meta exports.
-- **C. Website drafts.** A short form produces a one-page site draft from Claude, shown live on a 3D monitor, stored in Supabase Storage and regenerated section by section.
+- **A. Client onboarding.** A new client (from the form, or a new Airtable row through Make.com) gets a task checklist, a Slack welcome, an AI-written client brief saved back to the database and Airtable, and an email draft for the account manager.
+- **B. Campaign reporting.** A daily job pulls ad performance, upserts it without double counting, and feeds a dashboard with a 30-day trend, results by channel and client, and an alert when a client's cost per conversion rises more than 25% week on week. The AI model writes a weekly summary. You can import real Google Ads or Meta exports.
+- **C. Website drafts.** A short form produces a one-page site draft from the AI model, shown live on a 3D monitor, stored in Supabase Storage and regenerated section by section.
 
 Every automation logs success and failure to a table, and every failure sends a Slack alert.
 
@@ -29,7 +29,7 @@ flowchart LR
   UI[React + three.js dashboard] -- REST --> API[FastAPI service]
   CRON[GitHub Actions, daily] -- X-Hub-Token --> API
   API --> DB[(Supabase Postgres, or SQLite locally)]
-  API --> CL[Claude API: briefs, summaries, site drafts]
+  API --> CL[AI model API: briefs, summaries, site drafts]
   API --> SL[Slack webhook: welcomes and failure alerts]
   API --> ST[Supabase Storage: site drafts]
   API --> ADS[Ad data: mock ad API or your CSV export]
@@ -49,7 +49,7 @@ flowchart LR
 3. `cd ../frontend && npm ci && npm run build`
 4. `cd ../backend && uvicorn app.main:create_app --factory --port 8000`
 5. Open http://localhost:8000. It starts on SQLite with the five sample clients, and every integration runs offline until you add its key.
-6. Optional: copy `backend/.env.example`, fill in any keys (Claude, Supabase, Airtable, Slack) and export them before step 4.
+6. Optional: copy `backend/.env.example`, fill in any keys (Anthropic, Supabase, Airtable, Slack) and export them before step 4.
 7. Run the tests: `python -m pytest -q tests` (141 tests).
 
 To deploy, use the Render Blueprint at the root of this repository (`render.yaml`). For Airtable and Make.com, follow [backend/airtable/README.md](backend/airtable/README.md).

@@ -201,7 +201,7 @@ def test_rep_edited_profile_is_kept(client):
 
 # --------------------------------------------------------------------------- live agent
 
-class FakeClaude:
+class FakeModel:
     """Scripted stand-in for the Messages API: plays a full run, including two mistakes the tools must catch."""
 
     def __init__(self):
@@ -242,12 +242,12 @@ class FakeClaude:
 
 
 def test_live_agent_loop_runs_real_tools_and_catches_mistakes(tmp_path, monkeypatch):
-    fake = FakeClaude()
+    fake = FakeModel()
     monkeypatch.setattr(agent, "make_client", lambda s: fake)
     c = TestClient(create_app(settings(tmp_path, anthropic_api_key="test-key"), today_fn=lambda: TODAY))
     result = run(c)
     assert result["status"] == "succeeded", result.get("error")
-    assert result["engine"].startswith("live Claude") and result["input_tokens"] == 6000
+    assert result["engine"].startswith("live AI model") and result["input_tokens"] == 6000
     names = {l["company"] for l in c.get("/api/leads").json()}
     assert "Invented Ltd" not in names and len(names) == 11
     events = c.get(f"/api/agent/runs/{result['id']}").json()["events"]

@@ -1,4 +1,4 @@
-"""The sales agent: a Claude tool-use loop, or a scripted offline run that uses exactly the same tools.
+"""The sales agent: an AI model tool-use loop, or a scripted offline run that uses exactly the same tools.
 
 Hard rule from the spec: the agent has no tool that can send anything. Every email it writes lands in the
 approval queue as a draft, and only a person can approve it (see approvals.py).
@@ -24,7 +24,7 @@ from .notify import slack_alert
 from .research import SNAPSHOT, Research, ResearchError
 from .scoring import SIGNALS, lead_score, parse_day
 
-OFFLINE_ENGINE = "offline agent (no Claude key)"
+OFFLINE_ENGINE = "offline agent (no AI key)"
 MIN_LEADS, MIN_DRAFTS = 10, 5
 FEEDBACK_ITEMS = 20
 REP = "Sara Lind"
@@ -708,7 +708,7 @@ def start_run(engine: Engine, settings: Settings, today: date, background: bool 
         raise AlreadyRunning()
     try:
         research = Research(settings)
-        label = f"live Claude ({settings.claude_model})" if settings.live_model else OFFLINE_ENGINE
+        label = f"live AI model ({settings.claude_model})" if settings.live_model else OFFLINE_ENGINE
         with tx(engine) as conn:
             run_id = int(conn.execute(agent_runs.insert().values(
                 started_at=now_utc(), status="running", engine=label, research=research.label, tools_called="[]",

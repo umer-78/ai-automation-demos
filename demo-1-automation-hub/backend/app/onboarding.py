@@ -154,10 +154,10 @@ def run_onboarding(engine: Engine, deps: Deps, client_id: str, service: str, sou
         site_text, site_note = fetch_site_text(client.get("website"))
         try:
             brief, engine_label = deps.llm.write_brief(client, service, site_text)
-        except Exception as exc:  # noqa: BLE001 - any Claude failure falls back, and is logged
-            alert_failure(engine, deps, "claude_brief", str(exc)[:300], f"{client['name']}, {service}")
-            brief, engine_label = offline_brief(client, service), f"{OFFLINE.split(' (')[0]} (Claude error, fell back)"
-        steps.append({"name": "Claude client brief", "status": "ok", "detail": f"{engine_label}; website: {site_note}"})
+        except Exception as exc:  # noqa: BLE001 - any model failure falls back, and is logged
+            alert_failure(engine, deps, "ai_brief", str(exc)[:300], f"{client['name']}, {service}")
+            brief, engine_label = offline_brief(client, service), f"{OFFLINE.split(' (')[0]} (AI model error, fell back)"
+        steps.append({"name": "AI client brief", "status": "ok", "detail": f"{engine_label}; website: {site_note}"})
 
         brief_text = as_text(brief)
         with tx(engine) as conn:

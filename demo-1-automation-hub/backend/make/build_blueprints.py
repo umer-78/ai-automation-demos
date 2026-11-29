@@ -65,7 +65,7 @@ def onboarding(api: str, token: str) -> dict:
         routes.append({"flow": [http_post(
             mid, 600, i * 300, f"{api}/api/hooks/make/onboarding", token, CLIENT_BODY.format(service=service),
             onerror=error_route(mid + 1, 600, i * 300, api, token, "onboarding", f"{service} branch"), flt=flt)]})
-    return {"name": "Northwind — Client onboarding (Airtable row → router → Python + Claude → Slack)",
+    return {"name": "Northwind — Client onboarding (Airtable row → router → Python + AI → Slack)",
             "flow": [webhook(1), {"id": 2, "module": "builtin:BasicRouter", "version": 1, "mapper": None,
                                   "metadata": {"designer": {"x": 300, "y": 0}}, "routes": routes}],
             "metadata": SCENARIO_META}

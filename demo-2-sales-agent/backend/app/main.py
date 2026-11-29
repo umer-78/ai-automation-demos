@@ -107,7 +107,7 @@ def create_app(settings: Settings | None = None, today_fn: Callable[[], date] = 
                                         .where(drafts.c.status.in_(approvals.OPEN))).scalar() or 0,
                 "runs": conn.execute(select(func.count()).select_from(agent_runs)).scalar() or 0,
             }
-        return {"engine": f"live Claude ({settings.claude_model})" if settings.live_model else agent.OFFLINE_ENGINE,
+        return {"engine": f"live AI model ({settings.claude_model})" if settings.live_model else agent.OFFLINE_ENGINE,
                 "live_model": settings.live_model, "research": research.label, "live_search": research.live,
                 "snapshot_date": SNAPSHOT["taken_on"], "database": settings.database_kind, "slack": settings.slack_enabled,
                 "today": d.isoformat(), "running_run": running, "counts": counts, "crm_source": crm_source}

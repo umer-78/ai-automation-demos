@@ -37,7 +37,7 @@ function StatusChip() {
     return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
 
-  const label = !status ? (error ? "Hub not answering" : "Connecting") : status.live_model ? "Claude live" : "Offline AI engine";
+  const label = !status ? (error ? "Hub not answering" : "Connecting") : status.live_model ? "AI model live" : "Offline AI engine";
   const tone = !status ? (error ? "bad" : "muted") : status.live_model ? "ok" : "warn";
   const on = (v: boolean, text = "Connected") => (v ? text : "Not set up");
   const rows: [string, string][] = status

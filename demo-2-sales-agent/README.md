@@ -21,14 +21,14 @@ An agent that does a sales rep's research and first drafts, and sends nothing on
 
 - **Leads are real companies** found in public web results, saved on 21 Nov 2026 for offline mode (`backend/app/data/research_snapshot.json`). Each fact was checked against its page, and the source link and date travel with the lead. Dates are shown only as precisely as the source gives them. With a Tavily key the agent searches the live web instead.
 - **The CRM is fictional**: 50 invented companies (`scripts/build_crm.py`, fixed seed), with 8 stalled deals, 6 untouched accounts and 5 upsell signals. Import your own CSV export (below) to work on real accounts.
-- **Engine:** with a Claude key, Claude runs the loop and chooses each tool. Without one, an offline agent drives the same nine tools through the same checks, so the guardrails are identical. The page always says which one ran.
+- **Engine:** with an Anthropic key, the AI model runs the loop and chooses each tool. Without one, an offline agent drives the same nine tools through the same checks, so the guardrails are identical. The page always says which one ran.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
   UI[React + three.js desk] -- REST and live events --> API[FastAPI service]
-  API --> LOOP[Agent loop: Claude, or the offline agent]
+  API --> LOOP[Agent loop: the AI model, or the offline agent]
   LOOP --> T1[read_business_notes, save_icp]
   LOOP --> T2[web_search: Tavily or saved results]
   LOOP --> T3[save_lead: URL check, vendor exclusion, server-side score]
@@ -47,7 +47,7 @@ Guardrails enforced in code, not in the prompt:
 - Other security vendors are excluded (they compete with Acme rather than buy from it), and each company is saved once.
 - Drafts must cite their lead's fact and link; placeholders and email addresses are refused.
 - There is no send tool. An `.eml` file is produced only after a recorded approval.
-- Every run is logged with each tool call, its timing, and Claude's token counts. A failed run alerts Slack.
+- Every run is logged with each tool call, its timing, and the model's token counts. A failed run alerts Slack.
 
 ## Run it locally
 
@@ -57,7 +57,7 @@ Guardrails enforced in code, not in the prompt:
 4. `cd ../backend && uvicorn app.main:create_app --factory --port 8000`
 5. Open http://localhost:8000. On an empty database the offline agent runs once at start, so there are leads and drafts to review straight away.
 6. Optional: copy `backend/.env.example`, add `ANTHROPIC_API_KEY` and `TAVILY_API_KEY` (and `DATABASE_URL`, `SLACK_WEBHOOK_URL`), export them and restart.
-7. Run the tests: `python -m pytest -q tests` (24 tests, including a fake-Claude run that tries to invent a URL and skip steps).
+7. Run the tests: `python -m pytest -q tests` (24 tests, including a fake-model run that tries to invent a URL and skip steps).
 
 To deploy, use the Render Blueprint at the root of this repository (`render.yaml`).
 

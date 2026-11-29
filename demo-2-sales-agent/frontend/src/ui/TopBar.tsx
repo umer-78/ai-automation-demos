@@ -37,7 +37,7 @@ function StatusChip() {
     return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
 
-  const label = !status ? (error ? "Server not answering" : "Connecting") : status.live_model ? "Claude live" : "Offline agent";
+  const label = !status ? (error ? "Server not answering" : "Connecting") : status.live_model ? "AI model live" : "Offline agent";
   const tone = !status ? (error ? "bad" : "muted") : status.live_model ? "ok" : "warn";
   const rows: [string, string][] = status
     ? [
@@ -67,7 +67,7 @@ function StatusChip() {
           ) : (
             <p className="small">{error ?? "Waiting for the server to answer."}</p>
           )}
-          <p className="small mt-3">Adding a Claude or Tavily key on the server switches that part to live. Nothing else changes.</p>
+          <p className="small mt-3">Adding an Anthropic or Tavily key on the server switches that part to live. Nothing else changes.</p>
         </div>
       )}
     </div>

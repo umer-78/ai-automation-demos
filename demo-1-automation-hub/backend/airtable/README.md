@@ -1,7 +1,7 @@
 # Airtable + Make.com setup (Module A)
 
 The flow: a new row in Airtable → Airtable automation → Make.com webhook → Make router (one branch per
-service) → the hub API (`/api/hooks/make/onboarding`) → task checklist, Slack welcome, Claude brief,
+service) → the hub API (`/api/hooks/make/onboarding`) → task checklist, Slack welcome, AI brief,
 brief saved back to Airtable, email draft to the account manager. Setting Status to **Churned** runs
 off-boarding the same way.
 

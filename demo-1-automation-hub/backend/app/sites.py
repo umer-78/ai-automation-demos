@@ -64,7 +64,7 @@ def generate(engine: Engine, deps: Deps, data: dict) -> dict:
         page, label = deps.llm.generate_site(spec)
     except Exception as exc:  # noqa: BLE001
         alert_failure(engine, deps, "website_draft", str(exc)[:300], spec["business_name"])
-        page, label = offline_site(spec, 1), f"{OFFLINE.split(' (')[0]} (Claude error, fell back)"
+        page, label = offline_site(spec, 1), f"{OFFLINE.split(' (')[0]} (AI model error, fell back)"
     return _store(engine, deps, uuid.uuid4().hex[:12], spec, page, 1, None, label)
 
 
@@ -90,7 +90,7 @@ def regenerate(engine: Engine, deps: Deps, site_id: str, section: str, instructi
     except Exception as exc:  # noqa: BLE001
         alert_failure(engine, deps, "website_draft", str(exc)[:300], f"{spec['business_name']}, rewrite of {section}")
         new_section = extract_section(offline_site(spec, new_version), section)
-        label = f"{OFFLINE.split(' (')[0]} (Claude error, fell back)"
+        label = f"{OFFLINE.split(' (')[0]} (AI model error, fell back)"
     page = replace_section(cur["html"], section, new_section)
     return _store(engine, deps, site_id, spec, page, new_version, section, label)
 

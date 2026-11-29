@@ -14,11 +14,11 @@ const ring = (deg: number, r = 5.6) => {
   return new Vector3(Math.cos(a) * r, 0.55, Math.sin(a) * r + 0.3);
 };
 
-// Order matches hub.sendPackets: 0 Airtable, 1 Make, 2 the hub itself (Python + Claude), 3 Supabase, 4 Slack.
+// Order matches hub.sendPackets: 0 Airtable, 1 Make, 2 the hub itself (Python + AI), 3 Supabase, 4 Slack.
 export const STATIONS: Station[] = [
   { name: "Airtable", sub: "Clients table", color: "#F2B134", pos: ring(196), incoming: true },
   { name: "Make", sub: "Webhook router", color: "#7B61FF", pos: ring(238), incoming: true },
-  { name: "Hub API", sub: "Python and Claude", color: "#12968A", pos: CORE.clone(), core: true },
+  { name: "Hub API", sub: "Python and AI", color: "#12968A", pos: CORE.clone(), core: true },
   { name: "Supabase", sub: "Database and storage", color: "#3ECF8E", pos: ring(302) },
   { name: "Slack", sub: "Welcome and alerts", color: "#E0457B", pos: ring(344) },
 ];

@@ -39,7 +39,7 @@ function History() {
   if (!runs.length) return null;
   const tokens = runs.some((r) => r.input_tokens + r.output_tokens > 0);
   return (
-    <Part title="Every run is logged" foot={tokens ? "Tokens are the counts Claude's API reported for that run." : "Token counts appear once the agent runs on Claude."}>
+    <Part title="Every run is logged" foot={tokens ? "Tokens are the counts the AI model's API reported for that run." : "Token counts appear once the agent runs on the AI model."}>
       <div className="table-wrap">
         <table className="table">
           <thead>
@@ -48,7 +48,7 @@ function History() {
           <tbody>
             {runs.slice(0, 6).map((r) => (
               <tr key={r.id}>
-                <td>{day(r.started_at)}, {clock(r.started_at)}<span className="why">{r.engine.startsWith("live") ? "Claude" : "Offline agent"}</span></td>
+                <td>{day(r.started_at)}, {clock(r.started_at)}<span className="why">{r.engine.startsWith("live") ? "AI model" : "Offline agent"}</span></td>
                 <td><StatusBadge status={r.status} /></td>
                 <td className="num">{r.tools_called.length}</td>
                 <td className="num">{r.tool_counts.save_lead ?? 0}</td>
@@ -140,8 +140,8 @@ export function Run() {
   const last = found && found.status !== "running" ? found : null;
 
   const intro = !status ? "Connecting to the agent." : status.live_model
-    ? `Claude (${status.engine.replace(/^live Claude \(|\)$/g, "")}) runs the loop and picks each tool itself. ${status.live_search ? "Searches go to Tavily live." : "Searches use real web results saved on " + day(status.snapshot_date) + "."}`
-    : `No Claude key is set, so an offline agent drives the same nine tools with the same checks, using real web results saved on ${day(status.snapshot_date)}. It pauses briefly between steps so you can follow along.`;
+    ? `The AI model (${status.engine.replace(/^live AI model \(|\)$/g, "")}) runs the loop and picks each tool itself. ${status.live_search ? "Searches go to Tavily live." : "Searches use real web results saved on " + day(status.snapshot_date) + "."}`
+    : `No AI key is set, so an offline agent drives the same nine tools with the same checks, using real web results saved on ${day(status.snapshot_date)}. It pauses briefly between steps so you can follow along.`;
 
   return (
     <Section id="run" scene={1}>

@@ -36,8 +36,8 @@ export function Hero() {
           />
         </h1>
         <p className="hero-lede">
-          Add a client and watch Airtable, Make, Claude, Supabase and Slack set them up. Further down: the daily ad report and
-          its alert, a weekly summary written by Claude, and website drafts you can change one section at a time.
+          Add a client and watch Airtable, Make, the AI model, Supabase and Slack set them up. Further down: the daily ad report and
+          its alert, a weekly summary written by the AI model, and website drafts you can change one section at a time.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
           <ShimmerButton onClick={() => document.getElementById("onboarding")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" })}>

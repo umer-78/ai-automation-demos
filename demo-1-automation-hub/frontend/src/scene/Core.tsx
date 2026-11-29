@@ -105,7 +105,7 @@ function StationModel({ i, labels }: { i: number; labels: boolean }) {
   );
 }
 
-/** The hub: a glass shell around Claude's knot, which flares when work arrives. */
+/** The hub: a glass shell around the AI model's knot, which flares when work arrives. */
 function HubCore({ labels }: { labels: boolean }) {
   const shell = useRef<Mesh>(null);
   const knot = useRef<Mesh>(null);
@@ -140,7 +140,7 @@ function HubCore({ labels }: { labels: boolean }) {
         <ringGeometry args={[1.0, 1.12, 64]} />
         <meshStandardMaterial color="#12968A" emissive="#12968A" emissiveIntensity={0.6} toneMapped={false} />
       </mesh>
-      <Label title="Hub API" sub="Python and Claude" visible={labels} position={[0, -2.45, 1.7]} />
+      <Label title="Hub API" sub="Python and AI" visible={labels} position={[0, -2.45, 1.7]} />
     </group>
   );
 }

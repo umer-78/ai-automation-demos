@@ -41,7 +41,7 @@ export function SiteBuilder() {
   return (
     <Section id="sites" scene={3}>
       <Panel id="sites" busy={act.busy !== null} title="Draft a client website"
-        intro="Claude writes a four-section site from a short brief. Rewrite one section and the rest stays exactly as it was. Every version is kept.">
+        intro="The AI model writes a four-section site from a short brief. Rewrite one section and the rest stays exactly as it was. Every version is kept.">
         <form className="form" onSubmit={generate}>
           <div className="form-row">
             <Field label="Business name"><Input value={spec.business_name} onChange={(e) => setSpec({ ...spec, business_name: e.target.value })} required /></Field>

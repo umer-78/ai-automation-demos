@@ -1,5 +1,5 @@
 {
-  "name": "Northwind \u2014 Client onboarding (Airtable row \u2192 router \u2192 Python + Claude \u2192 Slack)",
+  "name": "Northwind \u2014 Client onboarding (Airtable row \u2192 router \u2192 Python + AI \u2192 Slack)",
   "flow": [
     {
       "id": 1,

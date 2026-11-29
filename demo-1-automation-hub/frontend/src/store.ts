@@ -31,7 +31,7 @@ export const hub = {
     listeners.add(l);
     return () => listeners.delete(l);
   },
-  /** Fire packets at the tool stations in order (0 Airtable, 1 Make, 2 the hub: Python + Claude, 3 Supabase, 4 Slack). */
+  /** Fire packets at the tool stations in order (0 Airtable, 1 Make, 2 the hub: Python + AI, 3 Supabase, 4 Slack). */
   sendPackets(stations: number[]) {
     const now = performance.now();
     hub.set({ pulse: [...state.pulse.filter((p) => now - p.at < 6000), ...stations.map((s, i) => ({ station: s, at: now + i * 450 }))] });

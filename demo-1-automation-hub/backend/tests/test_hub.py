@@ -86,7 +86,7 @@ def test_unknown_client_failure_is_committed(client):
 def test_onboarding_offline_creates_tasks_brief_and_email(client):
     r = client.post("/api/onboarding", json={"client_id": "c1", "service": "SEO"}).json()
     names = [s["name"] for s in r["steps"]]
-    assert "Claude client brief" in names and len(r["brief"]["quick_wins"]) == 3
+    assert "AI client brief" in names and len(r["brief"]["quick_wins"]) == 3
     assert r["engine"].startswith("offline engine")
     c = client.get("/api/clients/c1").json()
     assert sum(1 for t in c["tasks"] if t["status"] == "open") == 4 and c["emails"]
@@ -185,7 +185,7 @@ def test_mock_api_rejects_future(client):
     assert len(rows) == 15
 
 
-def test_live_claude_output_is_used(tmp_path):
+def test_live_model_output_is_used(tmp_path):
     """Regression for the old trailing-comma bug: a live answer must be used, not discarded."""
     s = make_settings(tmp_path, anthropic_api_key="test-key")
     llm = LLM(s)
@@ -193,7 +193,7 @@ def test_live_claude_output_is_used(tmp_path):
                             input={"audience": "Busy founders", "tone": "warm", "quick_wins": ["a", "b", "c"]})
     llm._client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: SimpleNamespace(content=[block])))
     brief, label = llm.write_brief(mockdata.SEED_CLIENTS[0], "SEO", None)
-    assert brief["audience"] == "Busy founders" and label.startswith("live Claude")
+    assert brief["audience"] == "Busy founders" and label.startswith("live AI model")
 
 
 # ------------------------------------------------------------------------- real ad exports

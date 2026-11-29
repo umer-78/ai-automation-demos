@@ -4,8 +4,8 @@
 
 **What it does.**
 
-- **Onboarding in under a minute.** Add a client in Airtable (or a form) and the hub creates the task checklist, posts a Slack welcome, writes a client brief with Claude, saves it back to Airtable and drafts an email to the account manager.
-- **Reporting without spreadsheets.** A daily job pulls Google Ads and Meta results into one database, safely re-runnable with no double counting. The dashboard shows the last 30 days by day, channel and client, and flags any client whose cost per conversion rises more than 25% week on week. Claude writes a three-sentence summary per client each week.
+- **Onboarding in under a minute.** Add a client in Airtable (or a form) and the hub creates the task checklist, posts a Slack welcome, writes a client brief with the AI model, saves it back to Airtable and drafts an email to the account manager.
+- **Reporting without spreadsheets.** A daily job pulls Google Ads and Meta results into one database, safely re-runnable with no double counting. The dashboard shows the last 30 days by day, channel and client, and flags any client whose cost per conversion rises more than 25% week on week. The AI model writes a three-sentence summary per client each week.
 - **Website drafts for pitches.** Business name, industry, tone and services go in; a one-page draft comes out, ready to edit section by section.
 - **Nothing fails silently.** Every automation writes success or failure to a log, and failures post to Slack.
 
@@ -22,6 +22,6 @@
 
 **Timeline.** Week 1: onboarding flow live on your Airtable and Slack. Week 2: reporting on your real ad accounts, with alert thresholds tuned to your clients. Week 3: weekly summaries, website drafts and hand-over.
 
-**Running costs.** Make.com, Supabase, Airtable and the hosting fit free plans for a pilot. Claude is billed per token for briefs, summaries and drafts.
+**Running costs.** Make.com, Supabase, Airtable and the hosting fit free plans for a pilot. The AI model is billed per token for briefs, summaries and drafts.
 
 **Reading the sample.** The demo's five clients are fictional. Their ad numbers are priced from LocaliQ's published 2026 benchmarks for each industry, so the dashboard looks like a real agency's, and one cost spike is planted so the alert has something to catch.

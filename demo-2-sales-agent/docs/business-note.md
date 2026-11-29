@@ -25,6 +25,6 @@
 
 **Timeline.** Week 1: your notes, signals and a CRM export in place, first runs reviewed with a rep. Week 2: tune scoring and email style from the rep's feedback, connect the CRM API and Slack. Week 3: daily schedule, weekly report to the team, hand-over.
 
-**Running costs.** Hosting and the database fit free plans for a pilot. Web search uses Tavily's free plan (1,000 credits a month, one per basic search). Claude is billed per token, and every run logs its token counts, so the cost per run is visible from day one.
+**Running costs.** Hosting and the database fit free plans for a pilot. Web search uses Tavily's free plan (1,000 credits a month, one per basic search). The AI model is billed per token, and every run logs its token counts, so the cost per run is visible from day one.
 
 **Safeguards.** No send path exists in the code. Sources must come from the run's own searches. Every tool call is logged. A failed run alerts you instead of failing silently.

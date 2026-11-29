@@ -266,7 +266,7 @@ def create_app(settings: Settings | None = None, today_fn: Callable[[], date] = 
             except Exception as exc:  # noqa: BLE001
                 alert_failure(engine, deps, "weekly_summary", str(exc)[:300], "fell back to the offline engine")
                 texts = {n["client_id"]: offline_summary(n) for n in numbers}
-                engine_label = f"{OFFLINE.split(' (')[0]} (Claude error, fell back)"
+                engine_label = f"{OFFLINE.split(' (')[0]} (AI model error, fell back)"
             with tx(engine) as conn:
                 conn.execute(summaries.delete().where(summaries.c.week_end == today))
                 for n in numbers:
