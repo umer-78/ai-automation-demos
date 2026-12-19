@@ -68,6 +68,7 @@ export default function App() {
   useBoot();
   useScrollSections();
   const webgl = useMemo(hasWebGL, []);
+  useEffect(() => { document.documentElement.classList.toggle("no-3d", !webgl); }, [webgl]);
   return (
     <MotionConfig reducedMotion="user">
       <div className="scene-layer" aria-hidden="true">
@@ -76,14 +77,13 @@ export default function App() {
             <Suspense fallback={null}><Scene /></Suspense>
             <div id="screen-layer" className="screen-layer" />
           </>
-        ) : (
-          <p className="no-webgl">This browser can't show the 3D view. Everything on the page still works.</p>
-        )}
+        ) : null}
       </div>
       <a href="#onboarding" className="skip">Skip to the demo</a>
       <TopBar />
       <ErrorBanner />
       <main>
+        {!webgl && <p className="no-webgl">This browser can't show the 3D view. Everything on the page still works.</p>}
         <Hero />
         <Onboarding />
         <Reporting />
