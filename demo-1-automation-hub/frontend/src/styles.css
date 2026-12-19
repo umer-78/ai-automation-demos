@@ -41,7 +41,11 @@
   .scene-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background: radial-gradient(120% 85% at 68% 30%, #F4F7F9 0%, var(--color-fog) 55%, #DCE4EA 100%); }
   .screen-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .no-webgl { position: absolute; right: 1.5rem; bottom: 1.5rem; max-width: 22rem; font-size: 0.8125rem; color: var(--color-slate); }
+  /* Without WebGL there is no 3D behind the hero: the note sits under the top bar and the hero only fills one screen. */
+  .no-webgl { position: absolute; top: 4.75rem; left: 1.25rem; right: 1.25rem; z-index: 2; max-width: 26rem; margin: 0; font-size: 0.8125rem; color: var(--color-slate); }
+  @media (min-width: 768px) { .no-webgl { left: 3rem; } }
+  .no-3d .hero { min-height: 100svh; }
+  .no-3d .hero-inner { justify-content: center; }
   main { position: relative; z-index: 10; }
   .stop { position: relative; display: flex; align-items: flex-start; min-height: 135vh; padding: 6.5rem 1rem 6rem; pointer-events: none; }
   @media (min-width: 768px) { .stop { padding: 7rem 2.5rem; } }
